@@ -1,0 +1,13 @@
+name: Build ROM
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o tactics.zip
+      - run: docker run --rm -v "$PWD":/src -w /src devkitpro/devkitarm make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tactics-rom
+          path: tactics.gba
